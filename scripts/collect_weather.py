@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+
 from vayiz.areas import load_areas
 from vayiz.weather import collect_weather
 
