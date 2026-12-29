@@ -117,8 +117,8 @@ Raw, processed and integrated datasets remain outside Git by default. Commit cod
 |---|---|
 | MMR region reference identified | Discovery complete |
 | Candidate cluster shortlist | Added; not final sites |
-| CPCB MMR-relevant station subset | 27 published entries catalogued; live status and historical access pending |
-| OpenAQ location/sensor discovery | API documented; collection pending |
+| CPCB MMR-relevant station subset | 27 published entries catalogued; per-station verification fields added; live status and historical access pending |
+| OpenAQ location/sensor discovery | v3 discovery + sensor inventory code committed; execution requires API key and verified discovery envelope |
 | IMD API and historical data portals | Identified; endpoint/access check pending |
 | Open-Meteo weather collector | Existing code; not run for real MMR areas |
 | MMR boundary download | Pending |
@@ -127,3 +127,15 @@ Raw, processed and integrated datasets remain outside Git by default. Commit cod
 | Integrated MMR dataset | Not yet created |
 
 No real MMR observations have been downloaded or validated as part of this plan. The station inventory is published metadata, not a downloaded measurement dataset. This document is an auditable starting point, not a claim that a training dataset already exists.
+
+
+## 9. New implementation artifacts
+
+- `src/vayiz/openaq.py`: OpenAQ v3 client, bbox discovery, sensor metadata flattening and hourly collection.
+- `scripts/discover_openaq.py`: create a sensor inventory from a user-supplied discovery envelope.
+- `scripts/collect_openaq.py`: collect hourly aggregates for reviewed sensor IDs.
+- `docs/OPENAQ_COLLECTION.md`: credentials, discovery, licence review and collection instructions.
+- `data/metadata/collection_manifest_template.csv`: provenance and reproducibility manifest template.
+- `data/metadata/cpcb_mmr_station_inventory.csv`: original published metadata retained, with additional blank verification fields for live status, parameters, history, QA, access and rights.
+
+These are code and metadata templates only. They do not mean that OpenAQ or CPCB time-series data have been downloaded.
