@@ -109,7 +109,7 @@ def collect_sensor_hours(client: OpenAQClient, sensor_id: int, date_from: str,
         raise ValueError("date_from must be earlier than date_to")
     records = client.pages(
         f"sensors/{sensor_id}/hours",
-        {"date_from": date_from, "date_to": date_to},
+        {"datetime_from": date_from, "datetime_to": date_to},
         limit=1000,
     )
     out = Path(raw_dir)
@@ -129,14 +129,18 @@ def flatten_hour_records(records: list[dict[str, Any]], sensor_id: int,
                          location_id: int | None = None) -> pd.DataFrame:
     rows = []
     for item in records:
-        period = item.get("period") or item.get("datetimeFrom") or {}
+        period = item.get("datetimeFrom") or {}
         parameter, coverage = item.get("parameter") or {}, item.get("coverage") or {}
         rows.append({
             "source": "OpenAQ", "sensor_id": sensor_id, "location_id": location_id,
             "observed_at_utc": period.get("utc"),
+            "period_end_utc": (item.get("datetimeTo") or {}).get("utc"),
             "value": item.get("value"), "parameter": parameter.get("name"),
             "unit": parameter.get("units"),
             "coverage_percent": coverage.get("percentComplete"),
+            "observed_count": coverage.get("observedCount"),
+            "expected_count": coverage.get("expectedCount"),
+            "has_flags": (item.get("flagInfo") or {}).get("hasFlags"),
             "aggregation": "hourly_mean",
             "measurement_class": "upstream_provider_measurement_aggregated_by_openaq",
         })
