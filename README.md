@@ -2,11 +2,11 @@
 
 VAYIZ is an area-level environmental intelligence platform designed to connect environmental data collection, quality assurance, forecasting, evidence-based source investigation, hotspot prioritisation and intervention impact evaluation.
 
-> **Scope:** VAYIZ is not limited to one city. Each study area is represented explicitly and can be a neighbourhood, industrial zone, traffic corridor, commercial district, construction zone or a custom polygon. A pilot location can be configured later; no city is hard-coded.
+> **Initial geographic scope:** Mumbai Metropolitan Region (MMR). VAYIZ models individual neighbourhoods, industrial zones, traffic corridors, commercial districts, construction zones and custom polygons—not entire cities as single observations. The current MMR shortlist is provisional and must be converted into verified study-area boundaries and monitoring sites.
 
 ## Repository status
 
-This repository currently establishes the reproducible data-engineering foundation. It does not contain downloaded datasets or trained models yet. No example values should be interpreted as observations.
+This repository establishes the reproducible data-engineering foundation and an initial MMR data-discovery plan. It does not yet contain downloaded and validated MMR datasets or trained models. Candidate areas and source links are not proof of measurement coverage.
 
 ## Principles
 
@@ -21,33 +21,41 @@ This repository currently establishes the reproducible data-engineering foundati
 ## Repository layout
 
 ```
-config/                 Area registry and collection configuration
+config/                 Area registry and MMR candidate-cluster configuration
 data/raw/               Immutable provider responses (git-ignored)
 data/processed/         Validated, standardised data (git-ignored)
 data/integrated/        Area-time feature tables (git-ignored)
+data/metadata/          Source catalogue, manifests and collection logs
 docs/                   Data contracts, sources and methodology
 scripts/                Command-line collection and validation entry points
 src/vayiz/              Reusable Python package
 tests/                  Automated tests
 ```
 
-## Quick start
+## Getting started
 
 1. Create an environment: `python -m venv .venv`
 2. Activate it and install: `pip install -e ".[dev]"`
-3. Copy `config/areas.example.json` to `config/areas.json` and define real study areas.
-4. Set `OPEN_METEO_BASE_URL` only if using a compatible endpoint; no API key is needed for the public archive endpoint under its applicable terms.
-5. Run `python scripts/validate_dataset.py --help`.
+3. Review `config/mmr_study_areas.candidates.json` and `docs/MMR_DATA_COLLECTION_PLAN.md`.
+4. Do not use broad candidate clusters as centroid coordinates. First obtain authoritative MMR/local boundaries and station coordinates.
+5. Configure real study areas only after their geometry and data coverage have been verified.
+6. Run `python scripts/validate_dataset.py --help`.
 
-See [docs/DATA_POLICY.md](docs/DATA_POLICY.md), [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) and [docs/DATA_SCHEMA.md](docs/DATA_SCHEMA.md) before collecting data.
+## Data collection strategy
 
-## Current collector
+VAYIZ uses a combined public + government strategy, with commercial sources considered where coverage and usage rights are verified. Start with the CPCB CAAQMS station inventory and OpenAQ location/sensor discovery, then assess IMD historical/operational weather products, Open-Meteo reanalysis, MMRDA GIS, OpenStreetMap and Copernicus Sentinel-5P. See:
 
-The initial weather collector retrieves historical hourly weather/reanalysis variables from Open-Meteo Archive for configured area centroids. It writes the provider response to raw JSON and a normalised CSV to processed storage. Reanalysis is not a physical local-station measurement and must be tagged accordingly.
+- [MMR data collection plan](docs/MMR_DATA_COLLECTION_PLAN.md)
+- [Candidate source catalogue](data/metadata/source_catalogue.csv)
+- [Data sources](docs/DATA_SOURCES.md)
+- [Data policy](docs/DATA_POLICY.md)
+- [Data schema](docs/DATA_SCHEMA.md)
+
+The existing Open-Meteo Archive collector retrieves historical hourly weather/reanalysis variables for configured area centroids. It has not yet been run for verified MMR study areas. Reanalysis is not a physical local-station measurement.
 
 ## Data and secrets
 
-Do not commit raw datasets, credentials, personal information or large model artefacts. Use environment variables for secrets. Commit only code, schemas, metadata, documentation and small synthetic test fixtures.
+Do not commit raw datasets, credentials, personal information or large model artefacts. Use environment variables for secrets. Commit code, schemas, metadata, documentation and small synthetic test fixtures. Store larger permitted datasets in an approved object store or DVC-compatible remote and commit manifests/checksums.
 
 ## Research integrity
 
