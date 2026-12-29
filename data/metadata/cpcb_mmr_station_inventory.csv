@@ -1,0 +1,28 @@
+station_name,reported_city,operating_agency,latitude,longitude,published_code,source_id,inventory_status,notes
+Khadakpada,Kalyan,MPCB,19.2529,73.1420,#5118,cpcb_caaqms,published_inventory_only,Verify current operation parameters historical depth and station code mapping
+Bandra Kurla Complex,Mumbai,IITM,19.0535,72.8464,#5392,cpcb_caaqms,published_inventory_only,Verify current operation parameters historical depth and station code mapping
+Bandra,Mumbai,MPCB,19.0627,72.8461,#168,cpcb_caaqms,published_inventory_only,Verify current operation parameters historical depth and station code mapping
+Borivali East,Mumbai,IITM,19.2324,72.8689,#5400,cpcb_caaqms,published_inventory_only,Separate listing from MPCB Borivali East; do not merge
+Borivali East,Mumbai,MPCB,19.2243,72.8658,#5113,cpcb_caaqms,published_inventory_only,Separate listing from IITM Borivali East; do not merge
+Chakala-Andheri East,Mumbai,IITM,19.1107,72.8608,#5399,cpcb_caaqms,published_inventory_only,Verify current operation parameters historical depth and station code mapping
+Chhatrapati Shivaji Intl. Airport (T2),Mumbai,MPCB,19.1008,72.8746,#5107,cpcb_caaqms,published_inventory_only,Verify current operation parameters historical depth and station code mapping
+Colaba,Mumbai,MPCB,18.9100,72.8200,#5120,cpcb_caaqms,published_inventory_only,Verify current operation parameters historical depth and station code mapping
+Deonar,Mumbai,IITM,19.0495,72.9230,#5396,cpcb_caaqms,published_inventory_only,Verify current operation parameters historical depth and station code mapping
+Kandivali East,Mumbai,IITM,19.2058,72.8682,#5412,cpcb_caaqms,published_inventory_only,Verify current operation parameters historical depth and station code mapping
+Khindipada-Bhandup West,Mumbai,IITM,19.1653,72.9221,#5397,cpcb_caaqms,published_inventory_only,Verify current operation parameters historical depth and station code mapping
+Kurla,Mumbai,MPCB,19.0863,72.8888,#5104,cpcb_caaqms,published_inventory_only,Verify current operation parameters historical depth and station code mapping
+Malad West,Mumbai,IITM,19.1971,72.8220,#5402,cpcb_caaqms,published_inventory_only,Verify current operation parameters historical depth and station code mapping
+Mazgaon,Mumbai,IITM,18.9670,72.8421,#5394,cpcb_caaqms,published_inventory_only,Verify current operation parameters historical depth and station code mapping
+Mulund West,Mumbai,MPCB,19.1750,72.9419,#5413,cpcb_caaqms,published_inventory_only,Verify current operation parameters historical depth and station code mapping
+Navy Nagar-Colaba,Mumbai,IITM,18.8978,72.8133,#5398,cpcb_caaqms,published_inventory_only,Verify current operation parameters historical depth and station code mapping
+Powai,Mumbai,MPCB,19.1375,72.9151,#5112,cpcb_caaqms,published_inventory_only,Verify current operation parameters historical depth and station code mapping
+Siddharth Nagar-Worli,Mumbai,IITM,19.0001,72.8140,#5403,cpcb_caaqms,published_inventory_only,Verify current operation parameters historical depth and station code mapping
+Sion,Mumbai,MPCB,19.0470,72.8746,#5119,cpcb_caaqms,published_inventory_only,Verify current operation parameters historical depth and station code mapping
+Vasai West,Mumbai,MPCB,19.3832,72.8204,#5102,cpcb_caaqms,published_inventory_only,Reported under Mumbai in the list; retain published city label and verify geography against MMR boundary
+Vile Parle West,Mumbai,MPCB,19.1086,72.8362,#5106,cpcb_caaqms,published_inventory_only,Verify current operation parameters historical depth and station code mapping
+Worli,Mumbai,MPCB,18.9936,72.8128,#5115,cpcb_caaqms,published_inventory_only,Verify current operation parameters historical depth and station code mapping
+Airoli,Navi Mumbai,MPCB,19.1494,72.9986,#261,cpcb_caaqms,published_inventory_only,Verify current operation parameters historical depth and station code mapping
+Mahape,Navi Mumbai,MPCB,19.1135,73.0090,#5114,cpcb_caaqms,published_inventory_only,Verify current operation parameters historical depth and station code mapping
+Nerul,Navi Mumbai,MPCB,19.0088,73.0166,#5103,cpcb_caaqms,published_inventory_only,Verify current operation parameters historical depth and station code mapping
+Sector-19A Nerul,Navi Mumbai,IITM,19.0440,73.0325,#5401,cpcb_caaqms,published_inventory_only,Separate listing from Nerul MPCB; do not merge
+Pimpleshwar Mandir,Thane,MPCB,19.1921,72.9585,#305,cpcb_caaqms,published_inventory_only,Verify current operation parameters historical depth and station code mapping
