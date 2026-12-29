@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 from pathlib import Path
 from typing import Any
@@ -119,7 +120,9 @@ def collect_sensor_hours(client: OpenAQClient, sensor_id: int, date_from: str,
         "sensor_id": sensor_id, "date_from": date_from, "date_to": date_to,
         "aggregation": "hourly mean", "results": records,
     }
-    (out / f"sensor_{sensor_id}_{date_from}_{date_to}.json").write_text(
+    safe_from = re.sub(r"[^0-9A-Za-z]+", "", date_from)
+    safe_to = re.sub(r"[^0-9A-Za-z]+", "", date_to)
+    (out / f"sensor_{sensor_id}_{safe_from}_{safe_to}.json").write_text(
         json.dumps(payload, indent=2), encoding="utf-8"
     )
     return records
