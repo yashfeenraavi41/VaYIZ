@@ -23,7 +23,8 @@ def test_flatten_location_sensors_preserves_provider_and_licence():
 
 def test_flatten_hour_records_preserves_hourly_measurement_class():
     frame = flatten_hour_records([{
-        "period": {"utc": "2025-01-01T00:00:00Z"},
+        "datetimeFrom": {"utc": "2025-01-01T00:00:00Z"},
+        "datetimeTo": {"utc": "2025-01-01T01:00:00Z"},
         "value": 12.5,
         "parameter": {"name": "pm25", "units": "µg/m³"},
         "coverage": {"percentComplete": 95},
