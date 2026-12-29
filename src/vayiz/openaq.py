@@ -70,7 +70,11 @@ def discover_locations(client: OpenAQClient, bbox: tuple[float, float, float, fl
     out = Path(raw_dir)
     out.mkdir(parents=True, exist_ok=True)
     (out / "locations_discovery.json").write_text(
-        json.dumps({"query_bbox_wgs84": bbox, "results": records}, indent=2),
+        json.dumps({
+            "query_bbox_wgs84": bbox,
+            "retrieved_at_utc": pd.Timestamp.now(tz="UTC").isoformat(),
+            "results": records,
+        }, indent=2),
         encoding="utf-8",
     )
     return records
@@ -78,13 +82,15 @@ def discover_locations(client: OpenAQClient, bbox: tuple[float, float, float, fl
 
 def flatten_location_sensors(locations: list[dict[str, Any]]) -> pd.DataFrame:
     rows = []
+    retrieved_at = pd.Timestamp.now(tz="UTC").isoformat()
     for loc in locations:
         coords = loc.get("coordinates") or {}
         owner, provider = loc.get("owner") or {}, loc.get("provider") or {}
         for sensor in loc.get("sensors") or []:
             parameter = sensor.get("parameter") or {}
             rows.append({
-                "source": "OpenAQ", "location_id": loc.get("id"),
+                "source": "OpenAQ", "retrieved_at_utc": retrieved_at,
+                "location_id": loc.get("id"),
                 "location_name": loc.get("name"), "locality": loc.get("locality"),
                 "latitude": coords.get("latitude"), "longitude": coords.get("longitude"),
                 "timezone": loc.get("timezone"), "is_mobile": loc.get("isMobile"),
@@ -118,6 +124,7 @@ def collect_sensor_hours(client: OpenAQClient, sensor_id: int, date_from: str,
     payload = {
         "source": "OpenAQ v3", "resource": f"/v3/sensors/{sensor_id}/hours",
         "sensor_id": sensor_id, "date_from": date_from, "date_to": date_to,
+        "retrieved_at_utc": pd.Timestamp.now(tz="UTC").isoformat(),
         "aggregation": "hourly mean", "results": records,
     }
     safe_from = re.sub(r"[^0-9A-Za-z]+", "", date_from)
@@ -131,11 +138,13 @@ def collect_sensor_hours(client: OpenAQClient, sensor_id: int, date_from: str,
 def flatten_hour_records(records: list[dict[str, Any]], sensor_id: int,
                          location_id: int | None = None) -> pd.DataFrame:
     rows = []
+    retrieved_at = pd.Timestamp.now(tz="UTC").isoformat()
     for item in records:
         period = item.get("datetimeFrom") or {}
         parameter, coverage = item.get("parameter") or {}, item.get("coverage") or {}
         rows.append({
-            "source": "OpenAQ", "sensor_id": sensor_id, "location_id": location_id,
+            "source": "OpenAQ", "retrieved_at_utc": retrieved_at,
+            "sensor_id": sensor_id, "location_id": location_id,
             "observed_at_utc": period.get("utc"),
             "period_end_utc": (item.get("datetimeTo") or {}).get("utc"),
             "value": item.get("value"), "parameter": parameter.get("name"),
