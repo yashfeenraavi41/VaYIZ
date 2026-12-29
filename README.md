@@ -50,6 +50,7 @@ VAYIZ uses a combined public + government strategy, with commercial sources cons
 - [Remaining MMR data acquisition checklist](docs/MMR_REMAINING_DATA_WORK.md)
 - [CPCB MMR station inventory (published metadata; live status pending)](data/metadata/cpcb_mmr_station_inventory.csv)
 - [Candidate source catalogue](data/metadata/source_catalogue.csv)
+- [Collection manifest template](data/metadata/collection_manifest_template.csv)
 - [Data sources](docs/DATA_SOURCES.md)
 - [Data policy](docs/DATA_POLICY.md)
 - [Data schema](docs/DATA_SCHEMA.md)
