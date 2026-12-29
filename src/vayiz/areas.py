@@ -21,7 +21,7 @@ def load_areas(path: str | Path) -> list[dict[str, Any]]:
         seen.add(area_id)
         centroid = area.get("centroid")
         if not isinstance(centroid, dict):
-            raise ValueError(f"{area_id}: centroid is required for centroid-based collection")
+            raise TypeError(f"{area_id}: centroid must be an object for centroid-based collection")
         lat, lon = centroid.get("latitude"), centroid.get("longitude")
         if not isinstance(lat, (int, float)) or not -90 <= lat <= 90:
             raise ValueError(f"{area_id}: invalid latitude")
