@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "region": {
+    "region_id": "mmr",
+    "name": "Mumbai Metropolitan Region",
+    "country_code": "IN",
+    "timezone": "Asia/Kolkata",
+    "official_area_sq_km": 6328,
+    "boundary_reference": "https://mmrda.maharashtra.gov.in/en/gis",
+    "boundary_status": "reference_link_only_not_yet_downloaded"
+  },
+  "status": "candidate_shortlist_not_a_final_sampling_frame",
+  "important": "These are broad candidate clusters, not verified monitoring sites or polygon boundaries. Do not use them as centroid query coordinates. Obtain authoritative boundaries and identify actual neighbourhoods, stations and sampling cells before collection.",
+  "candidate_clusters": [
+    {
+      "cluster_id": "mmr_mumbai",
+      "name": "Greater Mumbai",
+      "candidate_area_types": ["dense_urban", "traffic_corridor", "commercial", "port_industrial", "residential"],
+      "selection_rationale": "Contrasting dense urban, transport, commercial, port/industrial and residential environments.",
+      "site_selection_status": "pending_station_and_boundary_inventory"
+    },
+    {
+      "cluster_id": "mmr_thane",
+      "name": "Thane",
+      "candidate_area_types": ["residential", "traffic_corridor", "commercial", "construction"],
+      "selection_rationale": "Urban residential growth, transport corridors and construction activity.",
+      "site_selection_status": "pending_station_and_boundary_inventory"
+    },
+    {
+      "cluster_id": "mmr_bhiwandi",
+      "name": "Bhiwandi-Nizampur",
+      "candidate_area_types": ["logistics", "warehouse", "industrial", "traffic_corridor", "residential"],
+      "selection_rationale": "Logistics and freight activity alongside residential exposure.",
+      "site_selection_status": "pending_station_and_boundary_inventory"
+    },
+    {
+      "cluster_id": "mmr_navi_mumbai",
+      "name": "Navi Mumbai",
+      "candidate_area_types": ["planned_urban", "industrial", "port_logistics", "traffic_corridor", "residential"],
+      "selection_rationale": "Planned urban areas with industrial, logistics and residential contrasts.",
+      "site_selection_status": "pending_station_and_boundary_inventory"
+    },
+    {
+      "cluster_id": "mmr_vasai_virar",
+      "name": "Vasai-Virar",
+      "candidate_area_types": ["residential", "mixed_use", "traffic_corridor", "construction"],
+      "selection_rationale": "Expanding urban and residential environments with mixed-use activity.",
+      "site_selection_status": "pending_station_and_boundary_inventory"
+    },
+    {
+      "cluster_id": "mmr_panvel_uran",
+      "name": "Panvel-Uran",
+      "candidate_area_types": ["port_logistics", "industrial", "traffic_corridor", "residential", "coastal"],
+      "selection_rationale": "Port, logistics, industrial, transport and coastal influences.",
+      "site_selection_status": "pending_station_and_boundary_inventory"
+    },
+    {
+      "cluster_id": "mmr_ambarnath",
+      "name": "Ambernath (Ambarnath)",
+      "candidate_area_types": ["industrial", "residential", "mixed_use"],
+      "selection_rationale": "Industrial-residential interface for contrasting local environmental conditions.",
+      "site_selection_status": "pending_station_and_boundary_inventory"
+    },
+    {
+      "cluster_id": "mmr_matheran",
+      "name": "Matheran",
+      "candidate_area_types": ["low_traffic_comparison", "green_space", "tourism"],
+      "selection_rationale": "Potential lower-traffic comparison environment; verify representativeness and meteorological differences before using as a control.",
+      "site_selection_status": "pending_station_and_boundary_inventory"
+    }
+  ],
+  "next_required_artifacts": [
+    "authoritative_mmr_boundary_geometry",
+    "municipal_and_locality_boundary_layers",
+    "air_quality_station_inventory_with_coordinates",
+    "source_and_sensor_metadata",
+    "traffic_and_land_use_coverage_inventory",
+    "site_selection_and_spatial_sampling_protocol"
+  ]
+}
