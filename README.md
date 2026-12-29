@@ -47,6 +47,7 @@ VAYIZ uses a combined public + government strategy, with commercial sources cons
 
 - [MMR data collection plan](docs/MMR_DATA_COLLECTION_PLAN.md)
 - [OpenAQ v3 discovery and collection instructions](docs/OPENAQ_COLLECTION.md)
+- [CPCB-attributed OpenCity Mumbai archive](docs/OPEN_CITY_CPCB_ARCHIVE.md)
 - [Remaining MMR data acquisition checklist](docs/MMR_REMAINING_DATA_WORK.md)
 - [CPCB MMR station inventory (published metadata; live status pending)](data/metadata/cpcb_mmr_station_inventory.csv)
 - [Candidate source catalogue](data/metadata/source_catalogue.csv)
