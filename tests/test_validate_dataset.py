@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from scripts.validate_dataset import validate
+from vayiz.validation import validate
 
 
 def test_sensor_level_long_data_allows_different_parameters_at_same_time(tmp_path):
