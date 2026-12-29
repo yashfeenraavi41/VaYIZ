@@ -119,6 +119,7 @@ Raw, processed and integrated datasets remain outside Git by default. Commit cod
 | Candidate cluster shortlist | Added; not final sites |
 | CPCB MMR-relevant station subset | 27 published entries catalogued; per-station verification fields added; live status and historical access pending |
 | OpenAQ location/sensor discovery | v3 discovery + sensor inventory code committed; execution requires API key and verified discovery envelope |
+| OpenCity-hosted CPCB Mumbai archive | Resource listing found; CKAN discovery/selective download script committed; actual files not yet downloaded |
 | IMD API and historical data portals | Identified; endpoint/access check pending |
 | Open-Meteo weather collector | Existing code; not run for real MMR areas |
 | MMR boundary download | Pending |
@@ -132,6 +133,8 @@ No real MMR observations have been downloaded or validated as part of this plan.
 ## 9. New implementation artifacts
 
 - `src/vayiz/openaq.py`: OpenAQ v3 client, bbox discovery, sensor metadata flattening and hourly collection.
+- `scripts/discover_opencity_cpcb.py`: discover CPCB-attributed OpenCity resources and selectively download reviewed CSVs.
+- `docs/OPEN_CITY_CPCB_ARCHIVE.md`: distinguish 2017–2023 AQI-only data from 2024–2025 15-minute multi-pollutant resources.
 - `scripts/discover_openaq.py`: create a sensor inventory from a user-supplied discovery envelope.
 - `scripts/collect_openaq.py`: collect hourly aggregates for reviewed sensor IDs.
 - `docs/OPENAQ_COLLECTION.md`: credentials, discovery, licence review and collection instructions.
