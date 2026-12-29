@@ -1,5 +1,7 @@
 import json
+
 import pytest
+
 from vayiz.areas import load_areas
 
 
