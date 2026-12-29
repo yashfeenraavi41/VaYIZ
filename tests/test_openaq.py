@@ -31,6 +31,7 @@ def test_flatten_hour_records_preserves_hourly_measurement_class():
     assert frame.loc[0, "value"] == 12.5
     assert frame.loc[0, "aggregation"] == "hourly_mean"
     assert frame.loc[0, "coverage_percent"] == 95
+    assert frame.loc[0, "observed_at_utc"] == "2025-01-01T00:00:00Z"
 
 
 def test_invalid_bbox_is_rejected_before_api_call():
