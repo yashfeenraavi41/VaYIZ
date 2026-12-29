@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "description": "Replace these illustrative entries with verified study-area boundaries and centroids. Do not use example coordinates as real study locations.",
+  "areas": [
+    {
+      "area_id": "area_example_001",
+      "name": "Example neighbourhood",
+      "area_type": "neighbourhood",
+      "country_code": "IN",
+      "timezone": "Asia/Kolkata",
+      "centroid": {
+        "latitude": 19.0000,
+        "longitude": 72.0000
+      },
+      "boundary": null,
+      "boundary_source": null,
+      "notes": "ILLUSTRATIVE ONLY. Replace before collection."
+    }
+  ]
+}
