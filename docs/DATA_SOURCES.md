@@ -1,21 +1,46 @@
-# Candidate data sources — verification required
+# Candidate data sources — combined public + government strategy
 
-This is a discovery shortlist, not a claim that every source covers every country, area, date range or variable. Verify current access, spatial/temporal coverage, licence and ML-use terms before collection.
+VAYIZ will combine publicly accessible sources, government-published data, research datasets, community sensor data and commercial providers where useful. Inclusion is conditional on source provenance, spatial/temporal coverage, data quality, licence, retention and permitted ML use.
 
 | Domain | Candidate | Potential use | Important limitation |
 |---|---|---|---|
-| Air quality | OpenAQ API | Station/sensor observations and metadata | Coverage depends on upstream providers; inspect provenance, units, QA and terms |
-| Air quality | PurpleAir | Community low-cost PM sensors | Calibration, siting and sensor bias need evaluation; not automatically reference-grade |
-| Weather | Open-Meteo Archive | Historical hourly weather/reanalysis | Reanalysis/model product, not local physical station measurement; resolution varies by product |
-| Geography | OpenStreetMap | Roads, land use and points of interest | Community map data; not traffic counts; follow ODbL attribution/share-alike obligations |
-| Satellite | Copernicus / Sentinel products | Aerosol and atmospheric context | Retrievals have cloud, resolution, overpass and variable-specific constraints |
-| Traffic | HERE / TomTom / other providers | Traffic speed, travel time or volume estimates | Coverage, history, cost and ML storage rights vary; verify geography before designing around it |
-| Emissions | Published inventories and research datasets | Contextual source intensity | Often coarse, annual or modelled; not hourly ground truth |
+| Regional geography | MMRDA GIS | MMR and administrative boundaries | Verify which layers are downloadable and their reuse terms |
+| Air quality | CPCB CAAQMS network | Reference/automated station inventory and observations | Station list is not itself a complete historical time-series download; verify station status and access |
+| Air quality | OpenAQ API v3 | Discover stations, owners, sensors, parameters, licences and measurements | Does not represent all global data; inspect upstream provenance and licences |
+| Air quality | PurpleAir/community sensors | Supplementary PM observations | Calibration, siting and bias evaluation required; not automatically reference-grade |
+| Weather | IMD API and Data Service Portal | Current observations, forecasts, historical station or gridded products where accessible | API endpoints have different temporal products; historical data may require registration or payment |
+| Weather | Open-Meteo Archive | Historical hourly weather/reanalysis covariates | Reanalysis/model product, not a local physical station measurement; resolution varies by product |
+| Geography | OpenStreetMap | Roads and mapped points of interest | Community map data; not traffic counts; follow ODbL obligations |
+| Satellite | Copernicus Sentinel-5P | Atmospheric pollutant and aerosol context | Pixel support, cloud screening, overpass time and retrieval QA; not street-level ground measurements |
+| Traffic | Public authorities and commercial providers | Speed, travel time, counts or vehicle activity if actually available | Verify MMR coverage, historical depth, cost and ML/storage rights |
+| Emissions | Government and research inventories | Contextual sector/source intensity | Often annual, coarse or modelled; not hourly ground truth |
 
-## Government-data constraint
+## Combined-source governance
 
-The project team has indicated that direct government data collection is currently unavailable. Clarify whether this excludes only direct requests/partnerships or also publicly accessible datasets whose upstream provider is a government agency. Open aggregators may re-host government-origin measurements; provenance must be inspected rather than assumed.
+For every dataset, record provider, upstream owner, endpoint, geography, date range, native cadence, spatial support, units, measurement class, QA, missingness, licence, attribution, API limits, retrieval date and intended ML use.
+
+An aggregator is not automatically the original data owner. OpenAQ may expose measurements from different upstream providers; inspect provider, owner and licence metadata for each location/sensor. Do not assume that all upstream sources share the same terms.
 
 ## Source onboarding checklist
 
-Record provider, dataset/endpoint, geography, date range, native temporal cadence, spatial resolution, units, measurement class, missingness, QA/calibration, licence/terms, attribution, API limits, retrieval date and intended ML use. Reject a source if permitted use is unclear.
+1. Confirm the source exists and covers the intended MMR geography.
+2. Confirm historical date coverage and native temporal cadence.
+3. Confirm station/sensor coordinates or raster/polygon spatial support.
+4. Confirm measurement class and instrument/retrieval method.
+5. Confirm units, QA flags, calibration and missingness.
+6. Confirm licence, attribution, retention, redistribution and ML-use permissions.
+7. Save raw response/file, retrieval metadata and checksum.
+8. Add the source to `data/metadata/source_catalogue.csv` and document any restrictions.
+
+## Reference links
+
+- MMRDA GIS: https://mmrda.maharashtra.gov.in/en/gis
+- MMRDA region description: https://mmrda.maharashtra.gov.in/en/about-us/about-mmr
+- CPCB CAAQMS station list: https://app.cpcbccr.com/ccr_docs/caaqms_list_All_India.pdf
+- OpenAQ locations: https://docs.openaq.org/resources/locations
+- OpenAQ measurements: https://docs.openaq.org/resources/measurements
+- IMD API reference: https://api.imd.gov.in/public/api_reference.html
+- IMD Data Service Portal: https://dsp.imdpune.gov.in/
+- Copernicus Sentinel-5P documentation: https://documentation.dataspace.copernicus.eu/Data/SentinelMissions/Sentinel5P.html
+- OpenStreetMap copyright and ODbL: https://www.openstreetmap.org/copyright
+- Open-Meteo historical weather: https://open-meteo.com/en/docs/historical-weather-api
