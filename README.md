@@ -46,6 +46,8 @@ tests/                  Automated tests
 VAYIZ uses a combined public + government strategy, with commercial sources considered where coverage and usage rights are verified. Start with the CPCB CAAQMS station inventory and OpenAQ location/sensor discovery, then assess IMD historical/operational weather products, Open-Meteo reanalysis, MMRDA GIS, OpenStreetMap and Copernicus Sentinel-5P. See:
 
 - [MMR data collection plan](docs/MMR_DATA_COLLECTION_PLAN.md)
+- [OpenAQ v3 discovery and collection instructions](docs/OPENAQ_COLLECTION.md)
+- [Remaining MMR data acquisition checklist](docs/MMR_REMAINING_DATA_WORK.md)
 - [CPCB MMR station inventory (published metadata; live status pending)](data/metadata/cpcb_mmr_station_inventory.csv)
 - [Candidate source catalogue](data/metadata/source_catalogue.csv)
 - [Data sources](docs/DATA_SOURCES.md)
